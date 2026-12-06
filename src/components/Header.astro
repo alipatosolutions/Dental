@@ -1,0 +1,149 @@
+---
+import { Calendar, ChevronDown, Menu, X, Phone } from 'lucide-astro';
+
+const navLinks = [
+  { label: 'Home', href: '#home', active: true },
+  { label: 'Services', href: '#services', hasDropdown: true },
+  { label: 'About', href: '#about' },
+  { label: 'Our Team', href: '#team' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'Contact', href: '#appointment' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-mint-soft/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo Placeholder -->
+      <a href="#home" class="flex items-center gap-3 group" aria-label="Western Dental Clinic Home">
+        <div class="w-11 h-11 rounded-xl border-2 border-dashed border-teal-deep/40 bg-mint-pale flex items-center justify-center group-hover:border-teal-deep transition-colors">
+          <svg
+            class="w-6 h-6 text-teal-deep"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 3C4.8 3 3 5 3 7.5C3 10.5 4.5 13 5.5 16.5C6.2 19 6.8 21 8.2 21C9.5 21 10 18.5 11 16.8C11.4 16.1 12.6 16.1 13 16.8C14 18.5 14.5 21 15.8 21C17.2 21 17.8 19 18.5 16.5C19.5 13 21 10.5 21 7.5C21 5 19.2 3 17 3C15.2 3 13.8 4 12 4C10.2 4 8.8 3 7 3Z" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-xl font-bold tracking-tight text-ink">YOUR LOGO</span>
+          <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-ink-muted mt-1">
+            Western Dental Clinic
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'inline-flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+              link.active
+                ? 'bg-mint-soft text-teal-deep font-semibold'
+                : 'text-ink/80 hover:text-teal-deep hover:bg-mint-pale',
+            ]}
+          >
+            {link.label}
+            {link.hasDropdown && <ChevronDown class="w-3.5 h-3.5 opacity-70" />}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a
+          href="tel:+18004567890"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-teal-deep hover:text-teal-dark px-3 py-2"
+        >
+          <Phone class="w-4 h-4" />
+          <span>(800) 456-7890</span>
+        </a>
+        <a
+          href="#appointment"
+          class="inline-flex items-center gap-2 bg-teal-deep hover:bg-teal-dark text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-all hover:shadow-md"
+        >
+          <Calendar class="w-4 h-4" />
+          <span>Book Appointment</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-ink hover:bg-mint-pale transition-colors"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <Menu id="menu-open-icon" class="w-6 h-6" />
+        <X id="menu-close-icon" class="w-6 h-6 hidden" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-mint-soft bg-white">
+    <div class="px-4 pt-3 pb-5 space-y-1.5">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors mobile-nav-link',
+            link.active
+              ? 'bg-mint-soft text-teal-deep font-semibold'
+              : 'text-ink/80 hover:bg-mint-pale hover:text-teal-deep',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-3 border-t border-mint-soft flex flex-col gap-2.5">
+        <a
+          href="tel:+18004567890"
+          class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-teal-deep bg-mint-pale py-2.5 rounded-lg"
+        >
+          <Phone class="w-4 h-4" />
+          <span>Call (800) 456-7890</span>
+        </a>
+        <a
+          href="#appointment"
+          class="inline-flex items-center justify-center gap-2 bg-teal-deep text-white text-sm font-semibold py-3 rounded-lg mobile-nav-link"
+        >
+          <Calendar class="w-4 h-4" />
+          <span>Book Appointment</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-open-icon');
+  const closeIcon = document.getElementById('menu-close-icon');
+
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden');
+    openIcon?.classList.toggle('hidden', isHidden);
+    closeIcon?.classList.toggle('hidden', !isHidden);
+    btn.setAttribute('aria-expanded', String(isHidden));
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

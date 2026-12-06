@@ -1,0 +1,152 @@
+---
+import { Star, ShieldCheck, Sparkles, Smile, HeartPulse, Baby, ArrowRight } from 'lucide-astro';
+
+const primaryServices = [
+  {
+    title: 'General Dentistry',
+    description: 'Complete preventive exams, gentle cleanings, and fillings for your entire family.',
+    image: '/images/service-whitening.jpg',
+    icon: 'general',
+  },
+  {
+    title: 'Dental Implants',
+    description: 'Permanent, natural-looking solutions for missing teeth built to last.',
+    image: '/images/service-pediatric.jpg',
+    icon: 'implants',
+  },
+  {
+    title: 'Teeth Whitening',
+    description: 'Brighten your smile safely and effectively with professional in-office care.',
+    image: '/images/service-orthodontics.jpg',
+    icon: 'whitening',
+  },
+];
+
+const additionalServices = [
+  {
+    title: 'Orthodontics & Braces',
+    description: 'Clear aligners and modern braces tailored for teens and adults.',
+    image: '/images/service-implants.jpg',
+    icon: 'ortho',
+  },
+  {
+    title: 'Same-Day Emergency Care',
+    description: 'Fast, compassionate relief for toothaches, swelling, or broken teeth.',
+    image: '/images/dentist-2.jpg',
+    icon: 'emergency',
+  },
+  {
+    title: 'Pediatric Dentistry',
+    description: 'Gentle, kid-friendly checkups designed to build lifelong healthy habits.',
+    image: '/images/hero-smile.jpg',
+    icon: 'pediatric',
+  },
+];
+---
+
+<section id="services" class="py-20 lg:py-28 bg-mint-pale">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Top Row: Intro Column + 3 Primary Service Cards (matches reference layout) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      <!-- Intro Column -->
+      <div class="flex flex-col justify-center pr-2 pb-4 lg:pb-0">
+        <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-md shadow-xs w-fit mb-5">
+          <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+            Our Services
+          </span>
+        </div>
+
+        <h2 class="font-serif text-3xl sm:text-[38px] font-medium leading-[1.15] text-ink">
+          Gentle Dental Care for the Whole Family
+        </h2>
+
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted">
+          From preventive checkups to restorative implants and braces, Western Dental Clinic brings
+          every specialty together under one welcoming roof.
+        </p>
+
+        <div class="mt-7">
+          <a
+            href="#appointment"
+            class="inline-flex items-center gap-2 bg-teal-deep hover:bg-teal-dark text-white text-sm font-semibold px-6 py-3.5 rounded-lg shadow-sm transition-all hover:shadow-md"
+          >
+            <span>Book a Consultation</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Featured Service Cards -->
+      {primaryServices.map((service) => (
+        <article class="group bg-white rounded-2xl border border-mint-soft/90 shadow-xs hover:shadow-lg hover:shadow-teal-deep/8 transition-all duration-300 flex flex-col justify-between overflow-hidden pt-6 px-6">
+          <div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-mint-soft text-teal-deep flex items-center justify-center shrink-0">
+                {service.icon === 'general' && <Smile class="w-5 h-5" />}
+                {service.icon === 'implants' && <ShieldCheck class="w-5 h-5" />}
+                {service.icon === 'whitening' && <Sparkles class="w-5 h-5" />}
+              </div>
+              <div>
+                <h3 class="font-sans text-base font-bold text-ink group-hover:text-teal-deep transition-colors">
+                  {service.title}
+                </h3>
+                <p class="text-xs leading-relaxed text-ink-muted mt-1.5">
+                  {service.description}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular/Arched Image at bottom matching reference -->
+          <div class="mt-6 flex justify-center">
+            <div class="w-48 h-48 -mb-10 rounded-full overflow-hidden ring-4 ring-mint-pale group-hover:scale-105 transition-transform duration-300">
+              <img
+                src={service.image}
+                alt={service.title}
+                class="w-full h-full object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Second Row: 3 Additional Western Dental Specialties -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+      {additionalServices.map((service) => (
+        <article class="group bg-white rounded-2xl border border-mint-soft/90 shadow-xs hover:shadow-lg hover:shadow-teal-deep/8 transition-all duration-300 p-6 flex items-center gap-5">
+          <div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-mint-pale shrink-0">
+            <img
+              src={service.image}
+              alt={service.title}
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="inline-flex items-center gap-2 text-teal-deep mb-1.5">
+              {service.icon === 'ortho' && <Sparkles class="w-4 h-4" />}
+              {service.icon === 'emergency' && <HeartPulse class="w-4 h-4" />}
+              {service.icon === 'pediatric' && <Baby class="w-4 h-4" />}
+              <span class="text-[11px] font-bold uppercase tracking-wider">Specialty Care</span>
+            </div>
+            <h3 class="font-sans text-base font-bold text-ink group-hover:text-teal-deep transition-colors">
+              {service.title}
+            </h3>
+            <p class="text-xs leading-relaxed text-ink-muted mt-1">
+              {service.description}
+            </p>
+            <a
+              href="#appointment"
+              class="inline-flex items-center gap-1 text-xs font-semibold text-teal-deep mt-2.5 hover:underline"
+            >
+              Schedule visit <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

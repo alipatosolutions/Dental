@@ -1,0 +1,123 @@
+---
+import { Star, CheckCircle2 } from 'lucide-astro';
+
+const highlights = [
+  'Gentle, anxiety-free care for children, adults, and seniors',
+  'Most PPO dental insurance, Medicaid, and flexible financing accepted',
+  'Same-day emergency appointments & Saturday clinic hours',
+];
+---
+
+<section id="about" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 bg-mint-pale px-3.5 py-1.5 rounded-md mb-5">
+          <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+            About Our Clinic
+          </span>
+        </div>
+
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.15] text-ink">
+          Compassionate Care
+          <span class="block">for Every Smile</span>
+        </h2>
+
+        <p class="mt-5 text-base leading-relaxed text-ink-muted">
+          At <strong class="font-semibold text-ink">Western Dental Clinic</strong>, we believe everyone deserves
+          exceptional dental care in a warm, comfortable environment. Our experienced dentists and
+          hygienists provide personalized treatment for children and adults — combining modern
+          digital diagnostics with honest, transparent guidance to help you achieve a lifetime of
+          healthy, confident smiles.
+        </p>
+
+        <ul class="mt-6 space-y-3">
+          {highlights.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-ink">
+              <CheckCircle2 class="w-5 h-5 text-teal-deep shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#appointment"
+            class="inline-flex items-center justify-center bg-teal-deep hover:bg-teal-dark text-white text-sm font-semibold px-6 py-3.5 rounded-lg shadow-sm transition-all hover:shadow-md"
+          >
+            Learn More About Us
+          </a>
+          <a
+            href="#team"
+            class="inline-flex items-center justify-center text-sm font-semibold text-teal-deep hover:text-teal-dark px-4 py-3.5 rounded-lg hover:bg-mint-pale transition-colors"
+          >
+            Meet Our Dentists →
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Circular Image with Floating Mint Seal -->
+      <div class="lg:col-span-6 flex justify-center lg:justify-end">
+        <div class="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[430px] lg:h-[430px]">
+          <!-- Subtle decorative ring -->
+          <div class="absolute -inset-3 rounded-full border border-mint-soft/80"></div>
+
+          <!-- Circular Clinic Image -->
+          <div class="w-full h-full rounded-full overflow-hidden shadow-xl shadow-teal-deep/10 ring-8 ring-mint-pale">
+            <img
+              src="/images/hero-bright.jpg"
+              alt="Dentist providing gentle care to a patient at Western Dental Clinic"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Circular Mint Seal matching the reference design -->
+          <div
+            class="absolute -top-2 -right-2 sm:top-2 sm:right-2 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-mint-badge shadow-lg shadow-teal-deep/15 flex items-center justify-center"
+            aria-label="Trusted Dental Care"
+          >
+            <svg viewBox="0 0 120 120" class="w-full h-full animate-slow-spin p-1.5">
+              <defs>
+                <path
+                  id="sealCirclePath"
+                  d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+                />
+              </defs>
+              <text
+                fill="#155753"
+                font-size="10.2"
+                font-weight="700"
+                letter-spacing="2.8"
+                font-family="Plus Jakarta Sans, sans-serif"
+              >
+                <textPath href="#sealCirclePath" startOffset="0%">
+                  TRUSTED DENTAL CARE • WESTERN CLINIC •
+                </textPath>
+              </text>
+            </svg>
+            <!-- Center Tooth Icon -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-full bg-white/85 flex items-center justify-center shadow-xs">
+                <svg
+                  class="w-6 h-6 text-teal-deep"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 3C4.8 3 3 5 3 7.5C3 10.5 4.5 13 5.5 16.5C6.2 19 6.8 21 8.2 21C9.5 21 10 18.5 11 16.8C11.4 16.1 12.6 16.1 13 16.8C14 18.5 14.5 21 15.8 21C17.2 21 17.8 19 18.5 16.5C19.5 13 21 10.5 21 7.5C21 5 19.2 3 17 3C15.2 3 13.8 4 12 4C10.2 4 8.8 3 7 3Z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

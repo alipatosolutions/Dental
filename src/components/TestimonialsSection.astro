@@ -1,0 +1,81 @@
+---
+import { Star, Quote } from 'lucide-astro';
+
+const reviews = [
+  {
+    name: 'Hannah R.',
+    visit: 'Family Checkup & Pediatric Care',
+    avatar: '/images/avatar-1.jpg',
+    quote:
+      'My 7-year-old used to be nervous about going to the dentist, and now she actually looks forward to her visits at Western Dental Clinic. The staff is patient, gentle, and explains everything.',
+  },
+  {
+    name: 'Claire M.',
+    visit: 'In-Office Teeth Whitening',
+    avatar: '/images/avatar-2.jpg',
+    quote:
+      'Spotless clinic, zero wait time, and amazing results! My teeth are noticeably brighter with zero sensitivity. Easily the best dental experience I have had in years.',
+  },
+  {
+    name: 'Daniel K.',
+    visit: 'Dental Implant & Crown',
+    avatar: '/images/avatar-3.jpg',
+    quote:
+      'Dr. Sterling walked me through the entire implant process and insurance coverage upfront with no surprise bills. My new tooth looks and feels completely natural.',
+  },
+];
+---
+
+<section id="reviews" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-mint-pale px-3.5 py-1.5 rounded-md mb-4">
+        <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+          Patient Stories
+        </span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">
+        Loved by Families Across Our Community
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-ink-muted">
+        Rated 4.9 out of 5 stars from over 1,200 verified Western Dental Clinic patient reviews.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+      {reviews.map((review) => (
+        <figure class="bg-mint-pale/60 rounded-3xl p-7 border border-mint-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">
+                <Star class="w-4 h-4 fill-amber-400 text-amber-400" />
+                <Star class="w-4 h-4 fill-amber-400 text-amber-400" />
+                <Star class="w-4 h-4 fill-amber-400 text-amber-400" />
+                <Star class="w-4 h-4 fill-amber-400 text-amber-400" />
+                <Star class="w-4 h-4 fill-amber-400 text-amber-400" />
+              </div>
+              <Quote class="w-7 h-7 text-mint-badge" />
+            </div>
+            <blockquote class="text-sm leading-relaxed text-ink">
+              “{review.quote}”
+            </blockquote>
+          </div>
+
+          <figcaption class="flex items-center gap-3.5 mt-6 pt-5 border-t border-mint-soft">
+            <img
+              src={review.avatar}
+              alt={review.name}
+              class="w-11 h-11 rounded-full object-cover ring-2 ring-white shrink-0"
+              loading="lazy"
+            />
+            <div>
+              <p class="text-sm font-bold text-ink">{review.name}</p>
+              <p class="text-xs text-ink-muted">{review.visit}</p>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

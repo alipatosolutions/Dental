@@ -1,0 +1,83 @@
+---
+import { Star, GraduationCap } from 'lucide-astro';
+
+const doctors = [
+  {
+    name: 'Dr. Elena Vance, DDS',
+    role: 'Lead General & Family Dentist',
+    credentials: 'UCLA School of Dentistry • 14+ yrs experience',
+    bio: 'Known for her calm, gentle chairside manner, Dr. Vance specializes in preventive family care and painless restorative dentistry.',
+    image: '/images/doc-1.jpg',
+  },
+  {
+    name: 'Dr. Marcus Sterling, DMD',
+    role: 'Implant & Restorative Specialist',
+    credentials: 'UCSF Dental Center • 16+ yrs experience',
+    bio: 'Dr. Sterling focuses on single and full-arch dental implants, crowns, and digital smile reconstructions using 3D guided imaging.',
+    image: '/images/doc-male.jpg',
+  },
+  {
+    name: 'Dr. Sofia Morales, DDS',
+    role: 'Cosmetic & Pediatric Dentist',
+    credentials: 'USC Herman Ostrow School • 10+ yrs experience',
+    bio: 'Passionate about bright smiles for kids and adults alike, Dr. Morales leads our whitening, clear aligner, and pediatric programs.',
+    image: '/images/doc-3.jpg',
+  },
+];
+---
+
+<section id="team" class="py-20 lg:py-28 bg-mint-pale">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-xl">
+        <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-md shadow-xs mb-4">
+          <Star class="w-3.5 h-3.5 text-teal-deep fill-teal-deep" />
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-teal-deep">
+            Meet Our Team
+          </span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">
+          Experienced Dentists Who Truly Listen
+        </h2>
+      </div>
+      <p class="text-sm text-ink-muted max-w-md">
+        Every provider at Western Dental Clinic combines board-certified clinical training with a
+        warm, patient-first approach.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      {doctors.map((doc) => (
+        <article class="group bg-white rounded-3xl overflow-hidden border border-mint-soft shadow-xs hover:shadow-xl hover:shadow-teal-deep/8 transition-all duration-300 flex flex-col">
+          <div class="aspect-[4/4] overflow-hidden bg-mint-soft/40">
+            <img
+              src={doc.image}
+              alt={`${doc.name} — ${doc.role}`}
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-deep">
+              {doc.role}
+            </span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-1">{doc.name}</h3>
+            <p class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted mt-2">
+              <GraduationCap class="w-4 h-4 text-teal-deep shrink-0" />
+              <span>{doc.credentials}</span>
+            </p>
+            <p class="text-sm leading-relaxed text-ink-muted mt-3 flex-1">
+              {doc.bio}
+            </p>
+            <a
+              href="#appointment"
+              class="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-lg bg-mint-pale hover:bg-teal-deep text-teal-deep hover:text-white text-xs font-bold transition-colors"
+            >
+              Book with {doc.name.split(' ')[0]} {doc.name.split(' ')[1].replace(',', '')}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
