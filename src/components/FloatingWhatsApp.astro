@@ -1,20 +1,20 @@
 ---
 const whatsappNumber = '18004567890'; // Replace with your clinic's WhatsApp number (digits only, with country code)
 const defaultMessage =
-  'Hello Western Dental Clinic! I would like to book a dental appointment.';
+  'Hello Your Business Name! I would like to book a dental appointment.';
 
 const quickTopics = [
   {
     label: 'Book a New Patient Exam ($79)',
-    message: 'Hi Western Dental Clinic! I would like to book the $79 New Patient Exam & X-Rays.',
+    message: 'Hi Your Business Name! I would like to book the $79 New Patient Exam & X-Rays.',
   },
   {
     label: 'Check Insurance / Financing',
-    message: 'Hi Western Dental Clinic! Can you help me check if my dental insurance is accepted?',
+    message: 'Hi Your Business Name! Can you help me check if my dental insurance is accepted?',
   },
   {
     label: 'Same-Day Dental Emergency',
-    message: 'Hi Western Dental Clinic! I have a dental emergency and need a same-day appointment.',
+    message: 'Hi Your Business Name! I have a dental emergency and need a same-day appointment.',
   },
 ];
 
@@ -28,7 +28,7 @@ const buildWaUrl = (msg: string) =>
     id="wa-popover"
     class="hidden w-[310px] sm:w-[340px] rounded-2xl bg-white shadow-2xl shadow-teal-deep/20 border border-mint-soft overflow-hidden origin-bottom-right transition-all"
     role="dialog"
-    aria-label="Chat with Western Dental Clinic on WhatsApp"
+    aria-label="Chat with Your Business Name on WhatsApp"
   >
     <!-- Header -->
     <div class="bg-teal-deep text-white px-5 py-4 flex items-center justify-between">
@@ -49,7 +49,7 @@ const buildWaUrl = (msg: string) =>
           <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#25D366] ring-2 ring-teal-deep"></span>
         </div>
         <div>
-          <p class="font-serif text-base font-semibold leading-tight">Western Dental Clinic</p>
+          <p class="font-serif text-base font-semibold leading-tight">Your Business Name</p>
           <p class="text-[11px] text-mint-soft/85 mt-0.5">Typically replies in minutes</p>
         </div>
       </div>
@@ -70,7 +70,7 @@ const buildWaUrl = (msg: string) =>
     <!-- Chat Bubble Body -->
     <div class="p-4 bg-mint-pale/70 space-y-3">
       <div class="bg-white rounded-2xl rounded-tl-sm p-3.5 shadow-xs border border-mint-soft text-xs sm:text-sm text-ink leading-relaxed">
-        Hi there! 👋 Welcome to <strong class="font-semibold">Western Dental Clinic</strong>.
+        Hi there! 👋 Welcome to <strong class="font-semibold">Your Business Name</strong>.
         How can our patient care team help your smile today?
       </div>
 

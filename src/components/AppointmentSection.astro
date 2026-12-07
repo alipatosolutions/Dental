@@ -22,7 +22,7 @@ import { Calendar, MapPin, Phone, Clock, Mail, CheckCircle2, Star } from 'lucide
 
             <p class="mt-4 text-sm leading-relaxed text-ink-muted">
               Schedule your appointment online in under a minute or call our front desk for
-              same-day emergency visits at <strong class="text-ink">Western Dental Clinic</strong>.
+              same-day emergency visits at <strong class="text-ink">Your Business Name</strong>.
             </p>
 
             <div class="mt-8 space-y-5">
@@ -56,8 +56,8 @@ import { Calendar, MapPin, Phone, Clock, Mail, CheckCircle2, Star } from 'lucide
                 </span>
                 <div>
                   <p class="text-xs font-bold uppercase tracking-wider text-teal-deep">Email</p>
-                  <a href="mailto:care@westerndentalclinic.com" class="text-sm font-medium text-ink hover:text-teal-deep mt-0.5 block">
-                    care@westerndentalclinic.com
+                  <a href="mailto:care@yourbusinessname.com" class="text-sm font-medium text-ink hover:text-teal-deep mt-0.5 block">
+                    care@yourbusinessname.com
                   </a>
                 </div>
               </div>
@@ -216,7 +216,7 @@ import { Calendar, MapPin, Phone, Clock, Mail, CheckCircle2, Star } from 'lucide
             </div>
             <h4 class="font-serif text-2xl font-medium text-ink">Appointment Request Received!</h4>
             <p id="booking-success-detail" class="text-sm text-ink-muted mt-2 max-w-md mx-auto">
-              Thank you for choosing Western Dental Clinic. Our care coordinator will call you
+              Thank you for choosing Your Business Name. Our care coordinator will call you
               shortly to finalize your visit.
             </p>
             <button
@@ -246,7 +246,7 @@ import { Calendar, MapPin, Phone, Clock, Mail, CheckCircle2, Star } from 'lucide
     const service = String(data.get('service') || 'your dental visit');
 
     if (successDetail) {
-      successDetail.textContent = `Thank you, ${name}! Your request for "${service}" at Western Dental Clinic has been received. Our coordinator will confirm your time shortly.`;
+      successDetail.textContent = `Thank you, ${name}! Your request for "${service}" at Your Business Name has been received. Our coordinator will confirm your time shortly.`;
     }
 
     form.classList.add('hidden');
